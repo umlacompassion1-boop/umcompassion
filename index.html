@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Um Compassion - La Chorale Prophétique de La Compassion</title>
+    
+    <!-- SECTION 1: Chargements Externes (Tailwind, Fontes, Icônes) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Correction de l'intégrité et Lien vers le fichier CSS séparé -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJz9TT/6vN/K8S4sJ/G4H5kPzT8r3uK6f5u/C/6Bv+2z4K8f/Y4+8F5b1b4uQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Configuration Tailwind (DOIT RESTER DANS LE HTML) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        roboto: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        'uc-blue': '#0097d3',       // Bleu vif
+                        'uc-dark-gray': '#54595F',  // Gris foncé (Titres)
+                        'uc-medium-gray': '#7A7A7A',// Gris moyen (Texte courant)
+                        'uc-green': '#61CE70',      // Vert doux (Accent secondaire)
+                    }
+                }
+            }
+        }
+    </script>
+    
+</head>
+
+<!-- SECTION 3: STRUCTURE HTML (Le corps du document) -->
+<body class="bg-white">
+
+    <!-- En-tête & Navigation (Sticky, Responsive) -->
+    <header class="shadow-lg sticky top-0 z-50 bg-white">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo/Brand -->
+            <a href="#" class="text-3xl font-extrabold text-uc-blue font-roboto" style="font-weight: 600;">
+                <span class="text-uc-dark-gray">Um</span> Compassion
+            </a>
+            
+            <!-- Navigation de Bureau -->
+            <nav class="hidden lg:flex space-x-6 text-uc-dark-gray text-body" style="font-weight: 500;">
+                <a href="#accueil" class="hover:text-uc-blue transition duration-300">Accueil</a>
+                
+                <!-- Sous-menu À Propos -->
+                <div class="relative group">
+                    <button class="flex items-center hover:text-uc-blue transition duration-300">
+                        À Propos <i class="fas fa-chevron-down text-xs ml-2 transition-transform duration-300 group-hover:rotate-180"></i>
+                    </button>
+                    <div class="absolute hidden group-hover:block bg-white shadow-xl rounded-lg mt-2 py-2 w-48 z-20 border border-gray-100">
+                        <a href="#mission" class="block px-4 py-2 hover:bg-gray-100 text-uc-dark-gray text-sm">Notre Mission</a>
+                        <a href="#histoire" class="block px-4 py-2 hover:bg-gray-100 text-uc-dark-gray text-sm">Histoire du Chœur</a>
+                    </div>
+                </div>
+                
+                <!-- Sous-menu Activités -->
+                <div class="relative group">
+                    <button class="flex items-center hover:text-uc-blue transition duration-300">
+                        Activités <i class="fas fa-chevron-down text-xs ml-2 transition-transform duration-300 group-hover:rotate-180"></i>
+                    </button>
+                    <div class="absolute hidden group-hover:block bg-white shadow-xl rounded-lg mt-2 py-2 w-48 z-20 border border-gray-100">
+                        <a href="#calendrier" class="block px-4 py-2 hover:bg-gray-100 text-uc-dark-gray text-sm">Calendrier</a>
+                        <a href="#albums" class="block px-4 py-2 hover:bg-gray-100 text-uc-dark-gray text-sm">Albums & Média</a>
+                    </div>
+                </div>
+                <a href="#contact" class="hover:text-uc-blue transition duration-300">Contact</a>
+            </nav>
+
+            <!-- Bouton Hamburger Mobile -->
+            <button id="mobile-menu-button" class="lg:hidden p-2 text-uc-dark-gray focus:outline-none rounded-lg hover:bg-gray-100">
+                <i class="fas fa-bars text-2xl transition-transform duration-300"></i>
+            </button>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <nav id="mobile-menu" class="hidden lg:hidden bg-uc-dark-gray text-white pb-2 transition-all duration-300 ease-in-out">
+            <a href="#accueil" class="block px-4 py-3 hover:bg-gray-700">Accueil</a>
+            
+            <!-- Sous-menu Mobile À Propos -->
+            <div class="border-t border-gray-700">
+                <button id="mobile-sub-about" class="w-full text-left px-4 py-3 flex justify-between items-center hover:bg-gray-700">
+                    À Propos <i class="fas fa-chevron-down text-xs ml-2 transition-transform duration-300"></i>
+                </button>
+                <div id="sub-about-menu" class="hidden pl-8 bg-gray-800">
+                    <a href="#mission" class="block px-4 py-2 text-sm hover:bg-gray-900">Notre Mission</a>
+                    <a href="#histoire" class="block px-4 py-2 text-sm hover:bg-gray-900">Histoire du Chœur</a>
+                </div>
+            </div>
+            
+            <!-- Sous-menu Mobile Activités -->
+            <div>
+                <button id="mobile-sub-activities" class="w-full text-left px-4 py-3 flex justify-between items-center hover:bg-gray-700">
+                    Activités <i class="fas fa-chevron-down text-xs ml-2 transition-transform duration-300"></i>
+                </button>
+                <div id="sub-activities-menu" class="hidden pl-8 bg-gray-800">
+                    <a href="#calendrier" class="block px-4 py-2 text-sm hover:bg-gray-900">Calendrier</a>
+                    <a href="#albums" class="block px-4 py-2 text-sm hover:bg-gray-900">Albums & Média</a>
+                </div>
+            </div>
+            <a href="#contact" class="block px-4 py-3 hover:bg-gray-700 border-t border-gray-700">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Section Héro / Grille Immersive -->
+    <section id="accueil" class="pt-12 pb-16 md:pt-20 md:pb-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl lg:text-5xl mb-12 text-center text-title">
+                <span class="text-uc-blue">Um</span> Compassion
+                <span class="text-uc-dark-gray text-2xl lg:text-3xl font-normal block mt-2">La voix spirituelle et prophétique de Lubumbashi.</span>
+            </h1>
+
+            <!-- Grille Visuelle Immersive (3 colonnes sur desktop, 1 sur mobile) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- PROPHETIC CHOIR -->
+                <div class="grid-item" style="background-image: url('https://placehold.co/1200x800/0097d3/ffffff?text=PROPHETIC+CHOIR');">
+                    <div class="grid-overlay">
+                        <span class="text-3xl font-extrabold text-white z-20 tracking-wider uppercase drop-shadow-lg">PROPHETIC CHOIR</span>
+                    </div>
+                </div>
+
+                <!-- WAKE-UP SONG -->
+                <div class="grid-item md:col-span-1" style="background-image: url('https://placehold.co/1200x1200/54595F/ffffff?text=WAKE-UP+SONG');">
+                    <div class="grid-overlay">
+                        <span class="text-3xl font-extrabold text-white z-20 tracking-wider uppercase drop-shadow-lg">WAKE-UP SONG</span>
+                    </div>
+                </div>
+
+                <!-- VENT NOUVEAU -->
+                <div class="grid-item" style="background-image: url('https://placehold.co/1200x800/61CE70/ffffff?text=VENT+NOUVEAU');">
+                    <div class="grid-overlay">
+                        <span class="text-3xl font-extrabold text-white z-20 tracking-wider uppercase drop-shadow-lg">VENT NOUVEAU</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boutons d'Appel à l'Action -->
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 mt-12">
+                <a href="#mission" class="btn-primary bg-uc-blue text-white py-3 px-8 rounded-full shadow-xl shadow-uc-blue/50 hover:bg-blue-600 transition duration-300 text-center uppercase text-sm tracking-wider transform hover:scale-105">
+                    En savoir plus sur nous
+                </a>
+                <a href="#calendrier" class="btn-primary bg-white text-uc-blue border-2 border-uc-blue py-3 px-8 rounded-full shadow-xl hover:bg-gray-100 transition duration-300 text-center uppercase text-sm tracking-wider transform hover:scale-105">
+                    <i class="fas fa-calendar-alt mr-2"></i> Voir le Calendrier
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Notre Mission et Valeurs -->
+    <section id="mission" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl lg:text-4xl mb-12 text-title text-center">Notre Mission et Nos Valeurs</h2>
+            
+            <p class="text-center mb-10 text-xl font-light text-body border-b pb-6 border-gray-100">
+                Um Compassion élève le standard de la louange spirituelle à Lubumbashi, agissant comme un instrument de réveil pour l'Église La Compassion et au-delà.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <!-- Ministère Spirituel -->
+                <div class="p-6 bg-gray-50 rounded-xl shadow-md transition duration-300 hover:shadow-lg">
+                    <i class="fas fa-church text-6xl text-uc-blue mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-title">Ministère Prophétique</h3>
+                    <p class="text-body text-sm">Être la voix qui prépare le chemin, en offrant des chants inspirés par l'Esprit Saint pour la transformation des vies.</p>
+                </div>
+                <!-- Excellence Musicale -->
+                <div class="p-6 bg-gray-50 rounded-xl shadow-md transition duration-300 hover:shadow-lg">
+                    <i class="fas fa-music text-6xl text-uc-dark-gray mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-title">Excellence Artistique</h3>
+                    <p class="text-body text-sm">Rechercher constamment la perfection dans l'exécution musicale pour honorer Dieu avec le meilleur de notre talent.</p>
+                </div>
+                <!-- Engagement Communautaire -->
+                <div class="p-6 bg-gray-50 rounded-xl shadow-md transition duration-300 hover:shadow-lg">
+                    <i class="fas fa-hands-helping text-6xl text-uc-green mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2 text-title">Compassion et Service</h3>
+                    <p class="text-body text-sm">Manifester l'amour du Christ par l'entraide, le soutien et l'engagement actif auprès de la communauté locale.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Activités / Calendrier -->
+    <section id="calendrier" class="py-16 md:py-24 bg-uc-dark-gray text-white">
+        <div class="container mx-auto px-4 max-w-5xl">
+            <h2 class="text-3xl lg:text-4xl mb-6 text-white text-center" style="font-weight: 600;">Prochaines Activités</h2>
+            <p class="text-center mb-10 text-lg text-gray-300">
+                Rejoignez-nous en personne ou en ligne pour nos moments d'adoration.
+            </p>
+
+            <div class="bg-white p-6 md:p-10 rounded-2xl shadow-2xl text-uc-dark-gray">
+                
+                <!-- Événement 1 -->
+                <div class="flex flex-col sm:flex-row items-start mb-6 pb-6 border-b border-gray-200">
+                    <div class="flex-shrink-0 w-full sm:w-auto sm:mr-6 mb-4 sm:mb-0 text-center p-3 rounded-xl bg-uc-blue/10">
+                        <i class="fas fa-calendar-alt text-3xl text-uc-blue"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl mb-1 text-title">Répétition Générale Hebdomadaire</h3>
+                        <p class="text-body mb-1">
+                            <i class="fas fa-calendar-alt text-uc-medium-gray mr-2"></i> Tous les Samedis | 16h00 - 18h30
+                        </p>
+                        <p class="text-body mb-2">
+                            <i class="fas fa-map-marker-alt text-uc-medium-gray mr-2"></i> Siège de La Compassion, Lubumbashi
+                        </p>
+                        <p class="text-sm text-gray-500">Ouvert à tous les membres et musiciens. Un moment de croissance technique et spirituelle.</p>
+                    </div>
+                </div>
+
+                <!-- Événement 2 -->
+                <div class="flex flex-col sm:flex-row items-start mb-6 pb-6 border-b border-gray-200">
+                    <div class="flex-shrink-0 w-full sm:w-auto sm:mr-6 mb-4 sm:mb-0 text-center p-3 rounded-xl bg-uc-blue/10">
+                        <i class="fas fa-church text-3xl text-uc-blue"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl mb-1 text-title">Culte Dominical Spécial "Worship Session"</h3>
+                        <p class="text-body mb-1">
+                            <i class="fas fa-calendar-alt text-uc-medium-gray mr-2"></i> Chaque Dimanche | 09h00
+                        </p>
+                        <p class="text-body mb-2">
+                            <i class="fas fa-map-marker-alt text-uc-medium-gray mr-2"></i> Salle Principale de l'Église La Compassion
+                        </p>
+                        <p class="text-sm text-gray-500">Le chœur anime le culte principal avec une adoration profonde.</p>
+                    </div>
+                </div>
+
+                <!-- Événement 3 -->
+                <div class="flex flex-col sm:flex-row items-start">
+                    <div class="flex-shrink-0 w-full sm:w-auto sm:mr-6 mb-4 sm:mb-0 text-center p-3 rounded-xl bg-uc-blue/10">
+                        <i class="fas fa-calendar-day text-3xl text-uc-green"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl mb-1 text-title">Veillée de Prière et d'Adoration "Vent Nouveau"</h3>
+                        <p class="text-body mb-1">
+                            <i class="fas fa-calendar-alt text-uc-medium-gray mr-2"></i> Vendredi 15 Novembre 2025 | 20h00
+                        </p>
+                        <p class="text-body mb-2">
+                            <i class="fas fa-map-marker-alt text-uc-medium-gray mr-2"></i> Localisation à Confirmer (Voir réseaux sociaux)
+                        </p>
+                        <p class="text-sm text-gray-500">Un événement ouvert à tous pour une nuit de communion et de chants prophétiques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Contact et Réseaux Sociaux) -->
+    <footer id="contact" class="bg-gray-100 py-12 md:py-16 border-t border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
+                
+                <!-- Colonne 1: Logo & Slogan -->
+                <div class="sm:col-span-2 md:col-span-1">
+                    <h3 class="text-2xl font-extrabold text-uc-blue mb-3 font-roboto" style="font-weight: 600;">
+                        <span class="text-uc-dark-gray">Um</span> Compassion
+                    </h3>
+                    <p class="text-sm text-uc-medium-gray">
+                        Chœur Prophétique de l'Église La Compassion. Élever la louange, impacter le monde.
+                    </p>
+                </div>
+
+                <!-- Colonne 2: Contact Info -->
+                <div class="md:col-span-1">
+                    <h4 class="text-lg font-semibold mb-4 text-title uppercase border-b-2 border-uc-blue/50 pb-1">Contact Rapide</h4>
+                    <ul class="space-y-3 text-sm text-body">
+                        <li>
+                            <i class="fas fa-envelope text-uc-blue mr-2 w-5 text-center"></i>
+                            <a href="mailto:contact@umcompassion.cd" class="hover:text-uc-blue transition duration-300">contact@umcompassion.cd</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-tie text-uc-blue mr-2 w-5 text-center"></i>
+                            CM: M. Daniel Kalenga
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt text-uc-blue mr-2 w-5 text-center"></i>
+                            Lubumbashi, RDC
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3: Liens Rapides -->
+                <div class="md:col-span-1">
+                    <h4 class="text-lg font-semibold mb-4 text-title uppercase border-b-2 border-uc-blue/50 pb-1">Explorer</h4>
+                    <ul class="space-y-3 text-sm text-body">
+                        <li><a href="#mission" class="hover:text-uc-blue transition duration-300">Notre Mission</a></li>
+                        <li><a href="#calendrier" class="hover:text-uc-blue transition duration-300">Calendrier des Cultes</a></li>
+                        <li><a href="#albums" class="hover:text-uc-blue transition duration-300">Média & Musique</a></li>
+                        <li><a href="#contact" class="hover:text-uc-blue transition duration-300">Nous Contacter</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 4: Réseaux Sociaux -->
+                <div class="md:col-span-1">
+                    <h4 class="text-lg font-semibold mb-4 text-title uppercase border-b-2 border-uc-blue/50 pb-1">Suivez-nous</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://facebook.com/umcompassion" target="_blank" class="text-uc-blue hover:text-uc-dark-gray transition duration-300 transform hover:scale-110" aria-label="Facebook">
+                            <i class="fab fa-facebook-f text-3xl"></i>
+                        </a>
+                        <a href="https://instagram.com/umcompassion" target="_blank" class="text-uc-blue hover:text-uc-dark-gray transition duration-300 transform hover:scale-110" aria-label="Instagram">
+                            <i class="fab fa-instagram text-3xl"></i>
+                        </a>
+                        <a href="https://youtube.com/umcompassion" target="_blank" class="text-uc-blue hover:text-uc-dark-gray transition duration-300 transform hover:scale-110" aria-label="YouTube">
+                            <i class="fab fa-youtube text-3xl"></i>
+                        </a>
+                        <a href="https://tiktok.com/umcompassion" target="_blank" class="text-uc-blue hover:text-uc-dark-gray transition duration-300 transform hover:scale-110" aria-label="TikTok">
+                            <i class="fab fa-tiktok text-3xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-gray-300 text-center text-xs text-uc-medium-gray">
+                &copy; 2025 Um Compassion - Tous droits réservés. | Conçu pour la Louange.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Liaison vers le fichier JavaScript séparé -->
+    <script src="accueil.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/*
+ * DÉFINITION DES VARIABLES RACINE (:root)
+ * Ces variables définissent les couleurs principales du thème
+ * et peuvent être utilisées dans tout le fichier CSS avec var(--nom-variable).
+ */
+:root {
+    --uc-blue: #0097d3;       /* Bleu vif */
+    --uc-dark-gray: #54595F;  /* Gris foncé (Titres) */
+    --uc-medium-gray: #7A7A7A;/* Gris moyen (Texte courant) */
+    --uc-green: #61CE70;      /* Vert doux (Accent secondaire) */
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    /* Utilisation de la variable racine pour la couleur de corps */
+    color: var(--uc-medium-gray);
+}
+.text-title {
+    /* Utilisation de la variable racine pour la couleur des titres */
+    color: var(--uc-dark-gray);
+    font-weight: 600;
+}
+.text-body {
+    /* Réfère également au gris moyen */
+    color: var(--uc-medium-gray);
+    font-weight: 400;
+}
+.btn-primary {
+    font-weight: 500; /* Boutons (Roboto 500) */
+}
+
+/* Grille Immersive */
+.grid-item {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 0.75rem; /* Coins arrondis pour tous les éléments */
+    overflow: hidden;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Overlay sombre */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+}
+.grid-item:hover .grid-overlay {
+    /* Utilisation de la variable racine pour l'effet de survol */
+    background-color: color-mix(in srgb, var(--uc-blue) 40%, transparent); 
+    /* color-mix est utilisé ici pour créer un équivalent de rgba(0, 151, 211, 0.4) avec la variable */
+}
